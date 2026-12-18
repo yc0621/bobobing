@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#224953">
 <title>波波饼 · 人机对战</title>
-<meta name="description" content="拍两下手，同时出招。波波饼，十二种招式的课间对战游戏，支持新手模式和经典模式。">
+<meta name="description" content="拍两下手，同时出招。波波饼，十二种招式的课间对战游戏。新手模式和经典模式都能挑战普通或进阶电脑。">
 <link rel="icon" href="bing.svg">
 <link rel="preload" href="play.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -80,7 +80,20 @@
     <i><svg><use href="#check"/></svg></i>
    </button>
   </div>
-  <div class="times" id="times" role="group" aria-label="回合限时" hidden><span>每回合</span></div>
+  <div class="match-settings">
+   <div id="difficulty" role="group" aria-label="电脑难度">
+    <span>电脑难度</span>
+    <button type="button" data-difficulty="normal" aria-pressed="true">
+     <svg aria-hidden="true"><use href="#star"/></svg>普通
+    </button>
+    <button type="button" data-difficulty="advanced" aria-pressed="false">
+     <svg class="two-stars" viewBox="0 0 49 32" aria-hidden="true">
+      <use href="#star" width="28" height="28" y="4"/><use href="#star" width="32" height="32" x="17"/>
+     </svg>进阶
+    </button>
+   </div>
+   <div id="times" role="group" aria-label="回合限时" hidden><span>回合限时</span></div>
+  </div>
   <button class="primary" id="start"><svg><use href="#play"/></svg>开始人机对战</button>
   <button class="book-btn" data-rules><svg><use href="#book"/></svg>游戏规则</button>
  </div>

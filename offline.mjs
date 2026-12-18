@@ -14,6 +14,9 @@ const source = [
   'const {ACTIONS,createMatch,getLegalActions,resolveRound}=(()=>{',moduleBody('engine'),
   'return {ACTIONS,createMatch,getLegalActions,resolveRound};})();',
   'const chooseAIAction=(()=>{',moduleBody('ai'),'return chooseAIAction;})();',
+  'const chooseAdvancedAction=(()=>{',moduleBody('weights'),moduleBody('predictor'),
+  moduleBody('features'),moduleBody('advanced'),
+  'return chooseAdvancedAction;})();',
   'const sound=(()=>{',moduleBody('audio'),'return sound;})();',
   moduleBody('app')
 ].join('\n').replaceAll('bing.svg',data('bing.svg','image/svg+xml'));

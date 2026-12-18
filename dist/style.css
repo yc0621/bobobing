@@ -27,11 +27,11 @@ nav{display:flex;gap:14px;margin-left:auto}
 }
 .round{border-radius:50%;width:48px;height:48px;font-size:20px}
 #home{display:flex;justify-content:center;min-height:100vh;min-height:100svh}
-.menu{position:relative;display:flex;flex-direction:column;align-items:center;width:min(95vw,660px);padding:23svh 0 max(30px,env(safe-area-inset-bottom));gap:clamp(18px,3svh,38px)}
+.menu{--control-width:min(73%,max(326px,46svh + 35px),416px);position:relative;display:flex;flex-direction:column;align-items:center;width:min(95vw,660px);padding:min(23svh,50svh - 225px) 0 max(20px,env(safe-area-inset-bottom));gap:clamp(14px,2.25svh,32px)}
 h1{width:min(100%,67svh);line-height:0;margin:0 0 .8svh;filter:drop-shadow(0 6px 0 #1027424d)}
 .logo{width:100%;height:auto}
 .logo text{font:166px var(--hand);stroke-linejoin:round}
-.logo image{transform-origin:560px 44px;animation:wobble 5s ease-in-out infinite}
+.logo image{transform-origin:560px 44px;transform:rotate(12deg);animation:wobble 5s ease-in-out infinite}
 @keyframes wobble{0%,85%,100%{transform:rotate(12deg)}89%{transform:rotate(-7deg)}94%{transform:rotate(24deg)}}
 .modes{display:flex;gap:clamp(14px,1.45vw,24px);width:min(100%,57svh + 45px,556px)}
 .modes button{width:50%;min-width:0;border:3px solid var(--ink);border-radius:20px;position:relative;
@@ -44,14 +44,20 @@ h1{width:min(100%,67svh);line-height:0;margin:0 0 .8svh;filter:drop-shadow(0 6px
 .modes button[aria-pressed=true] small{color:#2c537b}
 .modes button[aria-pressed=true] i{display:grid}
 .modes i{position:absolute;display:none;place-items:center;width:33px;height:33px;border-radius:50%;background:#2c7aec;border:2.5px solid var(--ink);right:-10px;top:-12px;color:#fff;font-size:18px}
-.times{margin:-3px 0;display:flex;gap:5px;align-items:center;justify-content:center;border-radius:25px;background:#172c49ed;font-size:15px;color:white;font-weight:650;padding:6px 8px 6px 17px;box-shadow:0 2px 0 #112441}
-.times span{margin-right:7px}
-.times button{padding:0 10px;height:34px;border-radius:18px}
-.times button[aria-pressed=true]{background:#ffda61;color:var(--ink)}
+.match-settings{width:var(--control-width);border-radius:24px;background:#172c49f5;font-size:15px;color:white;font-weight:650;padding:6px 7px 6px 16px;box-shadow:0 3px 0 #112441,0 6px 12px #17243b25}
+.match-settings [role=group]{display:flex;gap:4px;align-items:center}
+.match-settings span{margin-right:8px}
+.match-settings button{flex:1;gap:6px;height:38px;border-radius:18px;white-space:nowrap;background:#ffffff13}
+.match-settings button:hover{transform:none;background:#ffffff29}
+.match-settings button[aria-pressed=true]{background:#ffda61;color:var(--ink);box-shadow:inset 0 -3px #f4b74b}
+#difficulty button{font-size:17px}
+#difficulty .two-stars{width:1.91em}
+#times{border-top:1px dashed #ffffff52;padding-top:6px;margin-top:6px}
+#times button{height:34px}
 .primary{border:3px solid var(--ink);border-radius:24px;box-shadow:inset 0 5px #ffeb94,inset 0 -7px #f0a535,0 5px 0 var(--shadow),0 10px 16px #15223240;
  color:#182e50;background:#ffd452;gap:11px;font:clamp(27px,3.7svh,35px) var(--hand);letter-spacing:.04em;-webkit-text-stroke:1px;padding:0 24px;height:clamp(70px,9svh,86px);width:min(73%,46svh + 35px,416px)}
 .primary svg{width:.94em;height:.94em}
-#start{margin-top:.45svh}
+#start{width:var(--control-width);margin-top:.45svh}
 .book-btn{font-size:17px;font-weight:700;padding:11px 24px;gap:9px;border-radius:100px}
 @media(min-aspect-ratio:2/1) {
  #scene{background-position:52% 42%}
@@ -60,35 +66,42 @@ h1{width:min(100%,67svh);line-height:0;margin:0 0 .8svh;filter:drop-shadow(0 6px
 @media(max-width:620px){
  header{padding:max(18px,env(safe-area-inset-top)) 17px}
  nav{gap:10px}.round{width:42px;height:42px;font-size:17px}
- .menu{padding-top:25svh;gap:clamp(21px,3.5svh,32px);width:min(90vw,488px)}
- h1{width:min(103%,58svh);margin:0 0 1svh}
+ .menu{--control-width:min(100%,340px);padding-top:min(25svh,50svh - 228px);gap:clamp(15px,2.6svh,30px);width:min(90vw,488px)}
+ h1{width:min(103%,58svh);margin:0 0 .5svh}
  .modes{width:100%;gap:12px}
  .modes button{flex-direction:column;gap:6px;line-height:1.08;font-size:22px;padding:12px 3px 16px;border-radius:17px}
  .modes span{text-align:center}.modes small{font-size:12px;margin-top:5px}
  .modes .mode-icon{width:36px}
  .modes i{width:28px;height:28px;font-size:15px;right:-6px;top:-9px}
- .times{font-size:14px;gap:2px;padding:5px 5px 5px 10px;max-width:100%}
- .times button{padding:0 8px}
+ .match-settings{font-size:14px;padding:5px 5px 5px 13px}
+ .match-settings [role=group]{gap:3px}
+ .match-settings span{margin-right:4px}
+ #difficulty button{font-size:16px}
  .primary{width:min(100%,330px);font-size:27px;height:68px;border-radius:19px}
  .book-btn{font-size:15px;padding:10px 20px}
 }
 @media(max-width:355px){
- .times{font-size:13px}.times button{padding:0 5px}.modes small{font-size:11px}
+ .match-settings{font-size:13px}.modes small{font-size:11px}
 }
-@media(max-height:760px){.menu{gap:18px;padding-top:21.5svh}h1{margin-bottom:0}.modes button{padding-top:12px;padding-bottom:14px}}
+@media(max-height:760px){.menu{gap:15px;padding-top:min(21svh,50svh - 232px)}h1{margin-bottom:0}.modes button{padding-top:12px;padding-bottom:14px}}
 @media(max-height:640px){
- .menu{padding-top:max(78px,16svh);gap:15px}
+ .menu{padding-top:max(78px,15svh);gap:13px}
  h1{width:min(99%,58svh)}
  .primary{height:58px;font-size:25px}
  .modes button{padding:9px 3px 13px;font-size:19px}
  .book-btn{font-size:14px;padding:8px 20px}
- .times{margin:0}
+ .match-settings button{height:34px}
+ #times{padding-top:4px;margin-top:4px}
 }
-@media(max-height:500px) and (min-width:580px){
- .menu{padding:13px 0 10px;gap:11px}h1{width:50vh}
+@media(max-height:500px) and (min-width:560px){
+ .menu{padding:8px 0;gap:9px}h1{width:50vh}
  .round{width:36px;height:36px;font-size:16px}
  .modes{width:395px}.mode-icon{max-width:35px}
- .times button{height:27px}.modes small{font-size:12px;margin-top:4px}
+ .modes button{flex-direction:row}
+ .match-settings button,#times button{height:29px}.modes small{font-size:12px;margin-top:4px}
  .primary{height:50px;font-size:21px}.book-btn{padding:7px 16px}
+}
+@media(max-height:350px) and (min-width:560px){
+ .book-btn{position:absolute;left:0;top:max(18px,env(safe-area-inset-top))}
 }
 

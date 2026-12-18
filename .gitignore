@@ -1,0 +1,15 @@
+.openai/
+.wrangler/
+.env
+.env.*
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+*.mp4
+*.mov
+*.zip
+*.tar.gz
+波波饼-离线版.html
+.DS_Store
+Thumbs.db

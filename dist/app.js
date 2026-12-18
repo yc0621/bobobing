@@ -1,5 +1,6 @@
 import { ACTIONS, createMatch, getLegalActions, resolveRound } from './engine.js';
 import { chooseAIAction } from './ai.js';
+import { chooseAdvancedAction } from './advanced.js';
 import { sound } from './audio.js';
 
 const $ = q => document.querySelector(q);
@@ -9,20 +10,24 @@ const actions = Object.fromEntries(ACTIONS.map(a=>[a.id,a]));
 const moveName = id => actions[id]?.name ?? '超时';
 const groups = { '攒饼':'yellow','攻击':'red','防御':'blue','恢复':'green' };
 const times = [3,5,8,10,15];
-const prefs = {mode:'beginner',seconds:5,enabled:true,clap:.85,voice:.9,ui:.6};
+const prefs = {mode:'beginner',difficulty:'normal',seconds:5,enabled:true,clap:.85,voice:.9,ui:.6};
 const storeKey='bobobing.settings.v1';
 try {
  const data=JSON.parse(localStorage.getItem(storeKey) || '{}');
  if(data.mode==='classic') prefs.mode='classic';
+ if(data.difficulty==='advanced') prefs.difficulty='advanced';
  if(times.includes(data.seconds)) prefs.seconds=data.seconds;
  if(typeof data.enabled==='boolean') prefs.enabled=data.enabled;
  for(const k of ['clap','voice','ui']) if(Number.isFinite(data[k])) prefs[k]=Math.min(1,Math.max(0,data[k]));
 } catch { /* storage is optional */ }
 const classic = () => prefs.mode==='classic';
+const advanced = () => prefs.difficulty==='advanced';
+const modeName = () => classic()?'经典模式':'新手模式';
+const opponentName = () => advanced()?'进阶电脑':'普通电脑';
 const popup=$('#popup'), content=$('#content');
 let phase='home', state, computerMove, deadline, ticker, stepTimer;
 let history=[];
-// Only this page's opponent remembers moves across matches and mode changes.
+// Both difficulty levels use the same recent moves for the lifetime of this page.
 const memory=[];
 const sides=$$('.side');
 const secButtons=$('#times');
@@ -35,6 +40,7 @@ function syncSettings(){
  toggle.setAttribute('aria-label',toggle.title);
  toggle.innerHTML=icon(prefs.enabled?'sound':'mute');
  $$('[data-mode]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.mode===prefs.mode));
+ $$('[data-difficulty]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.difficulty===prefs.difficulty));
  $$('[data-seconds]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.seconds)===prefs.seconds));
  secButtons.hidden=!classic();
 }
@@ -90,6 +96,9 @@ function rules(){
  <h3>怎么出招</h3>
  <p><b>新手模式</b>不限时，能看到双方状态和历史。招式变灰表示饼不够。</p>
  <p><b>经典模式</b>只亮出当回合的招式，双方的血量、饼和储存武器都要自己记。超时或饼不够仍出招，直接判负。</p>
+ <h3>电脑难度</h3>
+ <p>两种模式都能选难度。<b>普通电脑</b>会观察你常出什么招，<b>进阶电脑</b>还会比较各招的胜算。每回合按键亮起前，电脑就已选好招式。</p>
+ <p>两档电脑共用你最近 20 次出招的记忆。再来一局、回主页或切换模式都能保留，刷新页面后清空。</p>
  <h3>十二种招式</h3>${list}
  <h3>怎么结算</h3>
  <p><b>攻击先护自己。</b> 双方对攻时，攻击力相互抵消。轰对双枪，出双枪的一方扣 1 滴血。闪电不能抵消伤害。</p>
@@ -163,7 +172,8 @@ function startRound(){
  phase='ready';
  $('#announce').textContent='';
  displayRound();
- computerMove=chooseAIAction(state,memory);
+ const decide=advanced()?chooseAdvancedAction:chooseAIAction;
+ computerMove=decide(state,memory);
  $('#clock').hidden=true;
  $('#explain').textContent=classic()?'':history.at(-1)?.result.summary||'攒饼、进攻，还是先防一手？';
  if(classic())for(const s of sides)s.querySelector('.say').replaceChildren();
@@ -240,7 +250,7 @@ function showResult(){
  const title=win?'你赢了！':r.winner==='draw'?'平局':'你输了';
  const last=history.at(-1);
  const pair=last&&!r.resigned?`<div class="last-pair">你 · ${moveName(last.actions[0])} <i>VS</i> 电脑 · ${moveName(last.actions[1])}</div>`:'';
- modal(title,`<div class="ending"><p>${r.reason}</p>${pair}
+ modal(title,`<div class="ending"><div class="result-match">${modeName()} · ${opponentName()}</div><p>${r.reason}</p>${pair}
   <button class="primary" id="again">${icon('play')}再来一局</button>
   <div class="bottom-actions">${classic()?'':'<button id="review">回看记录</button>'}<button id="switch-mode">切换模式</button><button id="back-home">返回主页</button></div></div>`,'result');
 }
@@ -251,7 +261,8 @@ function startGame(){
  document.body.classList.add('playing');
  $('#home').hidden=true;$('#game').hidden=false;
  $('#match-label').hidden=false;
- $('#mode-name').textContent=classic()?'经典模式':'新手模式';
+ $('#mode-name').textContent=modeName();
+ $('.cpu .name').textContent=opponentName();
  $('#game').classList.toggle('classic',classic());
  $('#game').classList.remove('reveal');
  $('#game [data-rules]').hidden=$('#past').hidden=$('#options').hidden=classic();
@@ -282,6 +293,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.move){submit(b.dataset.move);return}
  if(b.id!=='toggle')sound.click();
  if(b.dataset.mode){prefs.mode=b.dataset.mode;syncSettings();return}
+ if(b.dataset.difficulty){prefs.difficulty=b.dataset.difficulty;syncSettings();return}
  if(b.dataset.seconds){prefs.seconds=Number(b.dataset.seconds);syncSettings();return}
  if(b.hasAttribute('data-rules')){rules();return}
  switch(b.id){

@@ -40,6 +40,7 @@ dialog[data-kind=result]{width:min(92vw,440px)}
 dialog[data-kind=result] .dialog-bar{border:none;justify-content:center;padding:34px 0 0}
 dialog[data-kind=result] h2{font:46px var(--hand);-webkit-text-stroke:1px;transform:rotate(-5deg);text-shadow:0 4px #ffda62}
 .ending{text-align:center}
+.result-match{font-size:14px;font-weight:700;color:#526686;margin-bottom:6px}
 .last-pair{padding:9px 12px;background:#e8f2f8;border-radius:12px;margin:17px auto 0;font-weight:700}
 .last-pair i{margin:0 12px;color:#ad4632}
 .ending .primary{font-size:26px;height:60px;width:85%;margin:24px 0 12px}
