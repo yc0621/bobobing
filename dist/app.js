@@ -21,7 +21,9 @@ try {
 const classic = () => prefs.mode==='classic';
 const popup=$('#popup'), content=$('#content');
 let phase='home', state, computerMove, deadline, ticker, stepTimer;
-let history=[], memory=[];
+let history=[];
+// Only this page's opponent remembers moves across matches and mode changes.
+const memory=[];
 const sides=$$('.side');
 const secButtons=$('#times');
 
@@ -205,7 +207,10 @@ function submit(id){
  const pair=[id,computerMove],old=state,result=resolveRound(state,pair);
  const record={state,actions:pair,result};
  history.push(record);
- if(id){memory.push(record);memory=memory.slice(-20)}
+ if(id){
+  memory.push({state:old,actions:pair});
+  if(memory.length>20)memory.shift();
+ }
  state=result.state;
  keys(false);displayStats(old);
  const names=pair.map(moveName);
@@ -259,7 +264,7 @@ function startGame(){
 }
 function goHome(changeMode){
  cancelTimers();sound.stop();popup.close();
- phase='home';state=null;memory=[];history=[];ending=null;
+ phase='home';state=null;history=[];ending=null;
  $('#announce').textContent='';
  document.body.classList.remove('playing');
  $('#game').hidden=$('#match-label').hidden=true;
