@@ -1,0 +1,94 @@
+@font-face{font-family:Recess;src:url('play.ttf') format('truetype');font-display:swap}
+:root{
+ --ink:#1a3151;--blue:#3074db;--paper:#fffef7;--sky:#d2ecff;--shadow:#152a48;
+ --hand:Recess,"Microsoft YaHei",sans-serif;
+ font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+ color:var(--ink);-webkit-text-size-adjust:100%;
+}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{background:#174943;isolation:isolate;min-height:100vh;min-height:100svh}
+body:has(dialog[open]){overflow:hidden}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer;border:none;display:inline-flex;align-items:center;justify-content:center;background:none;padding:0;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .13s ease,filter .13s ease}
+button:disabled{cursor:default}
+button:focus-visible,summary:focus-visible{outline:4px solid #f68a39;outline-offset:4px}
+@media (hover:hover){button:not(:disabled):hover{transform:translateY(-3px);filter:brightness(1.04)}}
+button:not(:disabled):active{transform:translateY(3px) scale(.98)}
+svg{overflow:visible}
+button svg,.game-links svg,.stats svg,.setting-title svg,.symbol{display:block;flex:none;width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.25}
+.symbols,.sr{position:fixed;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(100%);white-space:nowrap}
+#scene{position:fixed;inset:0;background:url('classroom.jpg') 52% 36% / cover no-repeat;z-index:-1}
+header{position:absolute;width:100%;top:0;left:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:max(env(safe-area-inset-top),clamp(16px,3.4vh,40px)) max(3.2vw,18px)}
+nav{display:flex;gap:14px;margin-left:auto}
+.round,.book-btn,.game-links button,.secondary,#match-label{
+ border:2.5px solid var(--ink);background:var(--paper);box-shadow:0 3px 0 var(--shadow),0 6px 12px #17243b25;
+}
+.round{border-radius:50%;width:48px;height:48px;font-size:20px}
+#home{display:flex;justify-content:center;min-height:100vh;min-height:100svh}
+.menu{position:relative;display:flex;flex-direction:column;align-items:center;width:min(95vw,660px);padding:23svh 0 max(30px,env(safe-area-inset-bottom));gap:clamp(18px,3svh,38px)}
+h1{width:min(100%,67svh);line-height:0;margin:0 0 .8svh;filter:drop-shadow(0 6px 0 #1027424d)}
+.logo{width:100%;height:auto}
+.logo text{font:166px var(--hand);stroke-linejoin:round}
+.logo image{transform-origin:560px 44px;animation:wobble 5s ease-in-out infinite}
+@keyframes wobble{0%,85%,100%{transform:rotate(12deg)}89%{transform:rotate(-7deg)}94%{transform:rotate(24deg)}}
+.modes{display:flex;gap:clamp(14px,1.45vw,24px);width:min(100%,57svh + 45px,556px)}
+.modes button{width:50%;min-width:0;border:3px solid var(--ink);border-radius:20px;position:relative;
+ background:#fffef6;box-shadow:inset 0 -5px #eae4d7,0 4px var(--shadow),0 9px 14px #15223238;
+ padding:clamp(15px,2.1svh,23px) 8px;font:clamp(23px,2.95svh,30px) var(--hand);-webkit-text-stroke:.6px;gap:12px;line-height:1.15}
+.modes span{text-align:left;display:block}
+.modes small{margin-top:7px;display:block;font:600 clamp(13px,1.6svh,15px) "PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-stroke:0;color:#52627a}
+.modes .mode-icon{width:clamp(42px,5.5svh,54px);height:auto;aspect-ratio:1;transform:rotate(-9deg)}
+.modes button[aria-pressed=true]{background:#d9f0ff;box-shadow:inset 0 -5px #a7d4ff,inset 0 0 0 3px white, 0 4px var(--shadow),0 9px 14px #15223238}
+.modes button[aria-pressed=true] small{color:#2c537b}
+.modes button[aria-pressed=true] i{display:grid}
+.modes i{position:absolute;display:none;place-items:center;width:33px;height:33px;border-radius:50%;background:#2c7aec;border:2.5px solid var(--ink);right:-10px;top:-12px;color:#fff;font-size:18px}
+.times{margin:-3px 0;display:flex;gap:5px;align-items:center;justify-content:center;border-radius:25px;background:#172c49ed;font-size:15px;color:white;font-weight:650;padding:6px 8px 6px 17px;box-shadow:0 2px 0 #112441}
+.times span{margin-right:7px}
+.times button{padding:0 10px;height:34px;border-radius:18px}
+.times button[aria-pressed=true]{background:#ffda61;color:var(--ink)}
+.primary{border:3px solid var(--ink);border-radius:24px;box-shadow:inset 0 5px #ffeb94,inset 0 -7px #f0a535,0 5px 0 var(--shadow),0 10px 16px #15223240;
+ color:#182e50;background:#ffd452;gap:11px;font:clamp(27px,3.7svh,35px) var(--hand);letter-spacing:.04em;-webkit-text-stroke:1px;padding:0 24px;height:clamp(70px,9svh,86px);width:min(73%,46svh + 35px,416px)}
+.primary svg{width:.94em;height:.94em}
+#start{margin-top:.45svh}
+.book-btn{font-size:17px;font-weight:700;padding:11px 24px;gap:9px;border-radius:100px}
+@media(min-aspect-ratio:2/1) {
+ #scene{background-position:52% 42%}
+ .menu{padding-top:20svh}
+}
+@media(max-width:620px){
+ header{padding:max(18px,env(safe-area-inset-top)) 17px}
+ nav{gap:10px}.round{width:42px;height:42px;font-size:17px}
+ .menu{padding-top:25svh;gap:clamp(21px,3.5svh,32px);width:min(90vw,488px)}
+ h1{width:min(103%,58svh);margin:0 0 1svh}
+ .modes{width:100%;gap:12px}
+ .modes button{flex-direction:column;gap:6px;line-height:1.08;font-size:22px;padding:12px 3px 16px;border-radius:17px}
+ .modes span{text-align:center}.modes small{font-size:12px;margin-top:5px}
+ .modes .mode-icon{width:36px}
+ .modes i{width:28px;height:28px;font-size:15px;right:-6px;top:-9px}
+ .times{font-size:14px;gap:2px;padding:5px 5px 5px 10px;max-width:100%}
+ .times button{padding:0 8px}
+ .primary{width:min(100%,330px);font-size:27px;height:68px;border-radius:19px}
+ .book-btn{font-size:15px;padding:10px 20px}
+}
+@media(max-width:355px){
+ .times{font-size:13px}.times button{padding:0 5px}.modes small{font-size:11px}
+}
+@media(max-height:760px){.menu{gap:18px;padding-top:21.5svh}h1{margin-bottom:0}.modes button{padding-top:12px;padding-bottom:14px}}
+@media(max-height:640px){
+ .menu{padding-top:max(78px,16svh);gap:15px}
+ h1{width:min(99%,58svh)}
+ .primary{height:58px;font-size:25px}
+ .modes button{padding:9px 3px 13px;font-size:19px}
+ .book-btn{font-size:14px;padding:8px 20px}
+ .times{margin:0}
+}
+@media(max-height:500px) and (min-width:580px){
+ .menu{padding:13px 0 10px;gap:11px}h1{width:50vh}
+ .round{width:36px;height:36px;font-size:16px}
+ .modes{width:395px}.mode-icon{max-width:35px}
+ .times button{height:27px}.modes small{font-size:12px;margin-top:4px}
+ .primary{height:50px;font-size:21px}.book-btn{padding:7px 16px}
+}
+
